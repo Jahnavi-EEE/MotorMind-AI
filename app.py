@@ -25,7 +25,7 @@ if not HINDSIGHT_API_KEY or not GROQ_API_KEY:
 @st.cache_resource
 def setup_clients():
     hindsight = Hindsight(
-       base_url="https://api.hindsight.vectorize.io",
+      base_url="https://api.hindsight.ai",
         api_key=HINDSIGHT_API_KEY
     )
     groq = OpenAI(
