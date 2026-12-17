@@ -10,8 +10,12 @@ st.set_page_config(page_title="MotorMind AI", page_icon="⚙️")
 st.title("⚙️ MotorMind AI")
 st.subheader("Hindsight-Powered Motor Fault Diagnosis Assistant")
 
-HINDSIGHT_API_KEY = os.getenv("HINDSIGHT_API_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+try:
+    HINDSIGHT_API_KEY = st.secrets["HINDSIGHT_API_KEY"]
+    GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+except Exception:
+    HINDSIGHT_API_KEY = os.getenv("HINDSIGHT_API_KEY")
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 BANK_ID = "motormind-eee"
 
 if not HINDSIGHT_API_KEY or not GROQ_API_KEY:
