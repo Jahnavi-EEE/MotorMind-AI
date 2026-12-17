@@ -1,5 +1,6 @@
 import os
 import streamlit as st
+import asyncio
 from dotenv import load_dotenv
 from hindsight_client import Hindsight
 from openai import OpenAI
@@ -22,7 +23,6 @@ if not HINDSIGHT_API_KEY or not GROQ_API_KEY:
     st.error("API keys are missing. Configure them in your environment.")
     st.stop()
 
-@st.cache_resource
 def setup_clients():
     hindsight = Hindsight(
       base_url="https://api.hindsight.ai",
